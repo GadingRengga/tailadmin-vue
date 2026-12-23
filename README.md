@@ -1,111 +1,111 @@
 # TailAdmin Vue — Atomic Design Starter Kit
 
-Tema dashboard berbasis Vue 3, TypeScript, Vite, dan Tailwind CSS v4 dengan gaya TailAdmin. Menyediakan komponen reusable, layout admin/autentikasi, serta halaman contoh proyek, tabel, form, kalender, Kanban, dan Gantt.
+A dashboard theme built with Vue 3, TypeScript, Vite, and Tailwind CSS v4, following TailAdmin styling. Includes reusable components, admin/authentication layouts, and example pages for projects, tables, forms, calendars, Kanban, and Gantt.
 
-Tema ini adalah fondasi frontend. Autentikasi dan beberapa alur data masih berupa demo; belum ada integrasi backend, database, atau upload server.
+This theme is a frontend foundation. Authentication and some data flows remain demos; backend, database, and server upload integrations are not included.
 
-## Panduan untuk pengembang dan AI
+## Guides for developers and AI
 
-| Dokumen | Gunakan untuk |
+| Document | Use it for |
 | --- | --- |
-| [AGENTS.md](AGENTS.md) | Aturan kerja AI, batasan perubahan, verifikasi, dan Git. |
-| [Arsitektur](docs/ARCHITECTURE.md) | Struktur folder, routing, state, dan titik integrasi backend. |
-| [Design system](docs/DESIGN_SYSTEM.md) | Konsistensi warna, tipografi, border, focus, hover, tooltip, dan responsive. |
-| [Panduan komponen](docs/COMPONENT_GUIDE.md) | Memilih komponen, memahami model/props/events/slots, dan contoh pemakaian. |
+| [AGENTS.md](AGENTS.md) | AI operating rules, change boundaries, verification, and Git. |
+| [Architecture](docs/ARCHITECTURE.md) | Folder structure, routing, state, and backend integration points. |
+| [Design system](docs/DESIGN_SYSTEM.md) | Consistent colors, typography, borders, focus, hover, tooltips, and responsive behavior. |
+| [Component guide](docs/COMPONENT_GUIDE.md) | Component selection, model/prop/event/slot contracts, and usage examples. |
 
-Mulai dari `AGENTS.md`, kemudian baca panduan yang relevan dengan perubahan. Periksa implementasi komponen sebelum menambahkan props atau perilaku baru.
+Start with `AGENTS.md`, then read the guides relevant to your change. Inspect component implementations before adding new props or behavior.
 
-## Menjalankan proyek
+## Running the project
 
-Gunakan Node.js 22.x yang memenuhi engine dependency pada `package-lock.json` (minimal 22.13.0 pada jalur 22.x untuk dependency saat ini).
+Use a Node.js 22.x release that meets the dependency engines in `package-lock.json` (at least 22.13.0 on the 22.x release line for the current dependencies).
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Jika memerlukan konfigurasi environment lokal, salin `.env.example` menjadi `.env`, lalu isi pengaturan non-rahasia sesuai kebutuhan. `VITE_APP_NAME` digunakan pada judul dokumen. Nilai `VITE_*` dapat terbaca dari bundle browser; jangan menaruh rahasia server di sana.
+If you need local environment configuration, copy `.env.example` to `.env` and set the required non-secret values. `VITE_APP_NAME` is used in document titles. `VITE_*` values are accessible in the browser bundle; do not put server secrets there.
 
-Gunakan URL yang ditampilkan Vite. Untuk melihat pola komponen dalam satu halaman, buka `/trial`; contoh input ada pada `/forms`, dan showcase UI pada `/components`.
+Use the URL printed by Vite. Visit `/trial` to see component patterns on one page, `/forms` for input examples, and `/components` for the UI showcase.
 
 ## Stack
 
-| Bagian | Implementasi |
+| Area | Implementation |
 | --- | --- |
 | UI | Vue 3, Composition API, `<script setup lang="ts">`. |
-| Bahasa | TypeScript strict. |
-| Bundler | Vite 8 dan plugin Vue. |
-| Styling | Tailwind CSS v4, token TailAdmin, font Outfit. |
-| Routing | Vue Router 5, lazy import, metadata layout, dan auth guard demo. |
-| Ikon | `@lucide/vue`. |
-| HTML | DOMPurify melalui `sanitizeHtml`. |
-| Tooling | ESLint 10, Prettier, GitHub Actions; dependency Vitest tersedia. |
+| Language | Strict TypeScript. |
+| Bundler | Vite 8 and the Vue plugin. |
+| Styling | Tailwind CSS v4, TailAdmin tokens, Outfit font. |
+| Routing | Vue Router 5, lazy imports, layout metadata, and a demo auth guard. |
+| Icons | `@lucide/vue`. |
+| HTML | DOMPurify through `sanitizeHtml`. |
+| Tooling | ESLint 10, Prettier, GitHub Actions; Vitest dependencies are available. |
 
-Versi persis mengikuti `package-lock.json`; hindari mengganti dependency sebagai bagian perubahan UI biasa.
+Exact versions follow `package-lock.json`; avoid changing dependencies as part of ordinary UI work.
 
-## Fitur dan batas demo
+## Features and demo boundaries
 
-- Dashboard menampilkan ringkasan dari sumber data proyek yang sama dengan daftar/detail proyek.
-- `useProjects` mendukung operasi proyek di memori; perubahan hilang setelah reload.
-- `useAuth` menyediakan pengguna demo default dan menyimpan profil sesi di `localStorage`. Login/register bukan autentikasi server, dan reset password tidak mengirim email.
-- Tema terang/gelap, lima preset aksen, locale EN/ID, dan kondisi collapsed sidebar dipersistensikan di browser. Terjemahan belum mencakup seluruh teks halaman.
-- Sidebar desktop berukuran 290px/90px; header 64px. Layout mobile, breadcrumb, command palette, dan panel kustomisasi tersedia.
-- `DataTable` menyediakan pencarian/sorting/pagination client, selection, visibility kolom, serta slot filter. Filter domain dan cakupan ekspor tetap dikelola halaman.
-- Chart keuangan menggunakan data sampel, dengan tampilan bulanan dan agregasi kuartal.
-- File upload menyiapkan file dan preview lokal dengan progress simulasi; tidak mengirim file ke endpoint.
-- Ekspor CSV membuat unduhan di browser dengan escaping sel dan perlindungan awalan formula spreadsheet.
+- The dashboard summarizes the same project data source used by project lists/details.
+- `useProjects` supports in-memory project operations; changes disappear after reload.
+- `useAuth` provides a default demo user and stores the session profile in `localStorage`. Login/registration are not server authentication, and password reset does not send email.
+- Light/dark mode, five accent presets, EN/ID locale selection, and collapsed sidebar state are persisted in the browser. Translation coverage is incomplete.
+- The desktop sidebar is 290px/90px wide; the header is 64px tall. Mobile layouts, breadcrumbs, a command palette, and a customization panel are included.
+- `DataTable` provides client search/sorting/pagination, selection, column visibility, and filter slots. Pages still own domain filters and export scope.
+- The financial chart uses sample data, with monthly views and quarterly aggregation.
+- File upload prepares files and local previews with simulated progress; it does not send files to an endpoint.
+- CSV export creates browser downloads with cell escaping and spreadsheet formula-prefix protection.
 
-## Struktur ringkas
+## Structure overview
 
 ```text
-public/                  Aset statis dan logo
+public/                  Static assets and logos
 src/
   components/
-    atoms/               Kontrol dasar
-    molecules/           Komposisi UI dan overlay
-    organisms/           Tabel, board, chart, editor, dan bagian layout
-    templates/           AdminLayout dan AuthLayout
-  composables/           State dan perilaku bersama
-  pages/                 Halaman dan modul proyek
-  router/                Route, guard, dan judul dokumen
-  utils/                 Sanitasi HTML dan ekspor CSV
-  App.vue                Pemilihan layout dan RouterView
-  main.ts                Entry aplikasi
-  style.css              Token dan gaya dasar TailAdmin
-docs/                    Panduan implementasi
-AGENTS.md                Instruksi kerja AI
+    atoms/               Basic controls
+    molecules/           UI compositions and overlays
+    organisms/           Tables, boards, charts, editors, and layout sections
+    templates/           AdminLayout and AuthLayout
+  composables/           Shared state and behavior
+  pages/                 Pages and the project module
+  router/                Routes, guards, and document titles
+  utils/                 HTML sanitization and CSV export
+  App.vue                Layout selection and RouterView
+  main.ts                Application entry point
+  style.css              TailAdmin tokens and base styles
+docs/                    Implementation guides
+AGENTS.md                AI operating instructions
 ```
 
-## Halaman
+## Pages
 
 | Area | URL |
 | --- | --- |
 | Dashboard | `/` |
-| Proyek | `/projects`, `/projects/create`, `/projects/:id` |
+| Projects | `/projects`, `/projects/create`, `/projects/:id` |
 | Workspace | `/tables`, `/kanban`, `/gantt`, `/calendar` |
-| Form dan showcase | `/forms`, `/wizard`, `/components`, `/trial` |
-| Akun dan invoice | `/settings`, `/invoice` |
-| Autentikasi demo | `/login`, `/register`, `/forgot-password` |
-| Halaman tidak ditemukan | URL yang tidak cocok dengan route. |
+| Forms and showcases | `/forms`, `/wizard`, `/components`, `/trial` |
+| Account and invoice | `/settings`, `/invoice` |
+| Demo authentication | `/login`, `/register`, `/forgot-password` |
+| Not found | Any URL that does not match a route. |
 
-Pemilihan layout dilakukan oleh `App.vue`; gunakan `meta.layout: 'auth'` untuk route autentikasi. Halaman admin yang memerlukan sesi diberi `meta.requiresAuth: true`. Deployment history routing perlu fallback ke `index.html`.
+`App.vue` selects the layout; use `meta.layout: 'auth'` for authentication routes. Admin pages requiring a session use `meta.requiresAuth: true`. History-routing deployments need a fallback to `index.html`.
 
-## Perintah dan batas penggunaan
+## Commands and usage boundaries
 
-| Perintah | Fungsi |
+| Command | Purpose |
 | --- | --- |
 | `npm run dev` | Development server. |
-| `node node_modules/eslint/bin/eslint.js src/path/File.vue` | Lint terarah pada file terkait. |
-| `npm run lint` | Lint seluruh proyek; bukan pemeriksaan default untuk perubahan kecil. |
-| `npm run typecheck` | Pemeriksaan tipe seluruh sumber tanpa emit. |
-| `npm run build` | Typecheck lalu build production. |
-| `npm run preview` | Melihat hasil build yang sudah tersedia. |
-| `npm run format` | Memformat seluruh sumber; hindari untuk perubahan kecil. |
+| `node node_modules/eslint/bin/eslint.js src/path/File.vue` | Targeted lint for a relevant file. |
+| `npm run lint` | Project-wide lint; not the default check for small changes. |
+| `npm run typecheck` | Type checking across the source without emitting files. |
+| `npm run build` | Type checking followed by a production build. |
+| `npm run preview` | Preview an existing build. |
+| `npm run format` | Format all source files; avoid for small changes. |
 
-Script `test` dan `test:watch` tersedia dalam package. Sesuai aturan proyek di `AGENTS.md`, AI tidak membuat/mengubah/menjalankan test dan tidak menjalankan build/proses berat sebagai langkah default. Workflow CI yang sudah ada menjalankan lint, typecheck, test, dan build; keberadaan workflow tidak menjadi izin untuk menjalankannya secara lokal.
+The package includes `test` and `test:watch` scripts. Under the project rules in `AGENTS.md`, AI agents must not create/modify/run tests or run builds/resource-intensive processes by default. The existing CI workflow runs lint, type checks, tests, and a build; its presence does not authorize running them locally.
 
-Dokumentasi ini tidak menyatakan seluruh pemeriksaan tersebut sudah dijalankan atau berhasil. Laporkan pemeriksaan aktual pada setiap perubahan.
+This documentation does not claim that all these checks have been run or passed. Report the checks actually performed for each change.
 
-## Acuan visual
+## Visual reference
 
-Gaya dan aset logo mengacu pada [TailAdmin Vue](https://github.com/TailAdmin/vue-tailwind-admin-dashboard). Gunakan komponen/token repository ini sebagai acuan implementasi fitur baru agar hasilnya tetap konsisten.
+Styling and logo assets reference [TailAdmin Vue](https://github.com/TailAdmin/vue-tailwind-admin-dashboard). Use this repository's components/tokens as the implementation reference for new features to keep the result consistent.

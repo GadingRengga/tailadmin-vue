@@ -1,57 +1,57 @@
-# Panduan AI untuk TailAdmin Vue
+# AI Guidelines for TailAdmin Vue
 
-## Mulai dari sini
+## Start here
 
-Proyek ini adalah tema dashboard Vue 3 + TypeScript dengan Tailwind CSS v4 dan gaya TailAdmin. Gunakan `<script setup lang="ts">`, komponen existing, dan pola Atomic Design yang sudah ada. Pertahankan framework dan pola Vue/TypeScript repository ini.
+This project is a Vue 3 + TypeScript dashboard theme using Tailwind CSS v4 and TailAdmin styling. Use `<script setup lang="ts">`, existing components, and the established Atomic Design structure. Preserve the repository's framework and Vue/TypeScript conventions.
 
-Baca panduan sesuai pekerjaan, tanpa memindai seluruh proyek:
+Read the guides relevant to your task without scanning the entire project:
 
-- [Arsitektur](docs/ARCHITECTURE.md): lokasi implementasi, routing, state, dan batas integrasi backend.
-- [Design system](docs/DESIGN_SYSTEM.md): token visual, interaksi, aksesibilitas, dan responsive.
-- [Panduan komponen](docs/COMPONENT_GUIDE.md): pemilihan komponen serta kontrak penggunaannya.
-- [README](README.md): instalasi, perintah, dan gambaran fitur.
+- [Architecture](docs/ARCHITECTURE.md): implementation locations, routing, state, and backend integration boundaries.
+- [Design system](docs/DESIGN_SYSTEM.md): visual tokens, interactions, accessibility, and responsive behavior.
+- [Component guide](docs/COMPONENT_GUIDE.md): component selection and usage contracts.
+- [README](README.md): setup, commands, and feature overview.
 
-Instruksi pengguna pada tugas yang sedang dikerjakan menjadi acuan utama. Dokumentasi menjelaskan pola; kode komponen adalah sumber kebenaran untuk props, slots, events, dan perilaku aktual. Jika berbeda, periksa kode sebelum mengimplementasikan perubahan.
+The user's instructions for the current task take priority over these project guidelines. Documentation describes conventions; component source code is the source of truth for props, slots, events, and actual behavior. If they differ, inspect the code before implementing a change.
 
-## Eksekusi dan batasan
+## Execution and boundaries
 
-- Kerjakan langsung permintaan yang jelas. Ajukan pertanyaan hanya untuk ketidakpastian penting atau izin yang belum tersedia.
-- Untuk penelusuran struktural, gunakan skill codebase-memory yang terpasang tanpa memulai indexing atau full scan.
-- Gunakan pencarian terarah dengan `rg`; baca file terkait dan pemanggilnya secukupnya. Jangan melakukan full-project scanning atau indexing.
-- Jangan membuat, mengubah, menghapus, atau menjalankan test case, test suite, maupun test runner, termasuk Vitest, PHPUnit, dan Pest.
-- Jangan menjalankan build, pemindaian penuh, atau proses berat sebagai pemeriksaan default. Utamakan pemeriksaan manual dan statis yang terbatas pada file terkait.
-- Jangan membuat atau mengubah `context.md` maupun `CONTEXT.md`.
-- Buat dokumentasi, laporan, atau file pendukung tambahan hanya jika diminta pengguna.
-- Jangan mengubah struktur database atau membuat migration tanpa permintaan eksplisit. Repository ini belum menyediakan backend/database.
-- Saat membaca konfigurasi, jangan tampilkan nilai password, token, API key, atau isi rahasia lainnya. Tampilkan hanya pengaturan non-rahasia yang relevan dan hindari membuka konfigurasi rahasia yang tidak diperlukan.
+- Act on clear requests directly. Ask questions only for material uncertainty or missing authorization.
+- For structural exploration, use the installed codebase-memory skill without starting indexing or a full scan.
+- Use targeted `rg` searches; read related files and their callers as needed. Do not run full-project scans or indexing.
+- Do not create, modify, delete, or run test cases, test suites, or test runners, including Vitest, PHPUnit, and Pest.
+- Do not run builds, full scans, or resource-intensive processes as default verification. Prefer manual review and static checks limited to relevant files.
+- Do not create or modify `context.md` or `CONTEXT.md`.
+- Create additional documentation, reports, or supporting files only when the user requests them.
+- Do not change database structures or create migrations without an explicit request. This repository does not currently provide a backend or database.
+- When reading configuration, do not expose passwords, tokens, API keys, or other secrets. Show only relevant non-secret settings and avoid opening unnecessary secret configuration.
 
-## Standar perubahan kode
+## Code change standards
 
-- Pertahankan struktur, penamaan, route, kontrak komponen, validasi, filter, pagination, dan perilaku fitur yang sudah ada.
-- Gunakan komponen existing sebelum membuat komponen baru. Tambahkan abstraksi hanya jika ada kebutuhan penggunaan ulang yang nyata.
-- Pisahkan logika halaman/domain dari komponen UI umum. Jangan memasukkan panggilan API khusus fitur ke atom atau molecule.
-- Tulis parameter, kondisi, object, dan atribut panjang secara vertikal dengan indentasi file existing. Gunakan spacing antarblok logika secukupnya.
-- Hindari duplikasi, nested condition berlebihan, komentar panjang, serta refactor di luar scope. Pertahankan komentar lama yang relevan.
-- Jangan memformat seluruh file/proyek untuk perubahan kecil. Jangan menjalankan `npm run format` sebagai langkah otomatis.
-- Pertahankan gaya TailAdmin: token semantik, Outfit, focus yang terlihat, dark mode, dan pola interaksi yang konsisten.
-- Untuk teks UI baru yang diterjemahkan, tambahkan key pada kedua locale di `useI18n.ts`. Jangan memperkenalkan sistem terjemahan kedua.
-- Jangan mengubah fitur demo menjadi klaim integrasi produksi. Jelaskan simulasi autentikasi, upload, dan penyimpanan sesuai implementasinya.
-- Pertahankan sanitasi HTML dan perlindungan formula CSV. Jangan menonaktifkan aturan lint atau perlindungan keamanan untuk menyembunyikan masalah.
+- Preserve existing structure, naming, routes, component contracts, validation, filters, pagination, and feature behavior.
+- Reuse existing components before creating new ones. Add abstractions only when there is a concrete reuse requirement.
+- Separate page/domain logic from general UI components. Do not put feature-specific API calls in atoms or molecules.
+- Format long parameters, conditions, objects, and attributes vertically using the file's existing indentation. Use appropriate spacing between logical blocks.
+- Avoid duplication, excessive nesting, long comments, and refactoring outside the task. Preserve relevant existing comments.
+- Do not format an entire file/project for a small change. Do not run `npm run format` automatically.
+- Preserve TailAdmin styling: semantic tokens, Outfit, visible focus, dark mode, and consistent interaction patterns.
+- For new translated UI text, add keys to both locales in `useI18n.ts`. Do not introduce a second translation system.
+- Do not describe demo features as production integrations. Explain authentication, upload, and storage simulations according to their actual implementation.
+- Preserve HTML sanitization and CSV formula protection. Do not disable lint rules or security protections to hide problems.
 
-## Alur kerja
+## Workflow
 
-1. Baca `git status --short` dan kenali perubahan pengguna yang sudah ada.
-2. Tentukan file terkait dari panduan dan kode pemanggil; verifikasi API yang akan digunakan.
-3. Terapkan perubahan seminimal mungkin namun lengkap, tanpa mengubah pekerjaan lain.
-4. Periksa referensi, tipe data, kondisi kosong/error/loading, dark mode, dan akses keyboard yang terdampak.
-5. Untuk perubahan UI, tinjau browser lokal pada desktop dan ponsel bila tersedia; perhatikan overflow, hover, focus, dan pengembalian fokus overlay.
-6. Gunakan lint per file atau pemeriksaan sintaks terarah jika relevan. Jangan menjalankan test suite/build. Hentikan server atau browser sementara yang Anda mulai setelah selesai.
-7. Baca diff dan jalankan `git diff --check` bila tersedia. Laporkan pemeriksaan yang benar-benar dilakukan beserta keterbatasannya.
+1. Read `git status --short` and identify existing user changes.
+2. Locate relevant files using the guides and calling code; verify the APIs you intend to use.
+3. Make the smallest complete change without modifying unrelated work.
+4. Review affected references, data types, empty/error/loading states, dark mode, and keyboard access.
+5. For UI changes, inspect a local browser at desktop and phone sizes when available; check overflow, hover, focus, and overlay focus restoration.
+6. Use per-file lint or targeted syntax checks when relevant. Do not run test suites/builds. Stop temporary servers or browsers you started when finished.
+7. Review the diff and run `git diff --check` when available. Report the checks actually performed and their limitations.
 
-## Git dan hasil akhir
+## Git and final communication
 
-- Pertahankan perubahan yang sudah ada, termasuk perubahan yang belum di-commit. Jangan membatalkan atau menimpa pekerjaan pengguna.
-- Jangan menjalankan commit, amend, push, merge, rebase, reset, clean, atau force push tanpa instruksi pengguna yang sesuai.
-- Status CI lokal atau hasil pemeriksaan terbatas tidak membuktikan CI remote sudah berhasil. Jangan mengklaim sinkronisasi remote tanpa memverifikasinya.
-- Gunakan bahasa Indonesia yang ringkas: apa yang berubah, file utama, pemeriksaan yang dilakukan, serta hambatan yang masih ada.
-- Jangan menampilkan ulang seluruh kode atau membuat laporan tambahan tanpa diminta.
+- Preserve existing changes, including uncommitted work. Do not revert or overwrite user work.
+- Do not commit, amend, push, merge, rebase, reset, clean, or force push without corresponding user instructions.
+- Local CI information or limited checks do not establish that remote CI has passed. Do not claim remote synchronization without verifying it.
+- Communicate in concise Indonesian: explain what changed, the main files, checks performed, and any remaining blockers.
+- Do not repeat entire code listings or create additional reports unless requested.

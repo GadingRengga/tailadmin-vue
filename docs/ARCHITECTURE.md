@@ -1,89 +1,89 @@
-# Arsitektur dan alur implementasi
+# Architecture and Implementation Flow
 
-Panduan operasional AI ada di [AGENTS.md](../AGENTS.md). Untuk kontrak detail, baca komponen/composable yang digunakan, bukan mengasumsikan API dari nama komponen.
+See [AGENTS.md](../AGENTS.md) for AI operating guidelines. Read the relevant component/composable for detailed contracts rather than inferring APIs from component names.
 
-## Stack dan alur render
+## Stack and rendering flow
 
-Vue 3 Composition API, TypeScript strict, Vite, Tailwind CSS v4, Vue Router, dan `@lucide/vue`. Alias `@/` mengarah ke `src/`, dikonfigurasi di `vite.config.ts` dan `tsconfig.json`.
+Vue 3 Composition API, strict TypeScript, Vite, Tailwind CSS v4, Vue Router, and `@lucide/vue`. The `@/` alias points to `src/`, configured in `vite.config.ts` and `tsconfig.json`.
 
-Alur render: `index.html` → `src/main.ts` → `src/App.vue` → template layout → `RouterView` → halaman → komponen.
+Rendering flow: `index.html` → `src/main.ts` → `src/App.vue` → layout template → `RouterView` → page → components.
 
-`App.vue` memilih `AuthLayout` jika `route.meta.layout === 'auth'`; route lainnya memakai `AdminLayout`. Halaman tidak perlu membungkus dirinya lagi dengan layout.
+`App.vue` selects `AuthLayout` when `route.meta.layout === 'auth'`; other routes use `AdminLayout`. Pages do not need to wrap themselves in another layout.
 
-## Peta tanggung jawab
+## Responsibility map
 
-| Lokasi | Tanggung jawab |
+| Location | Responsibility |
 | --- | --- |
-| `src/components/atoms/` | Kontrol dasar: tombol, input, badge, avatar, tooltip, dan indikator. |
-| `src/components/molecules/` | Komposisi UI: card, select, dropdown, picker, tabs, modal, drawer, dan dialog. |
-| `src/components/organisms/` | Bagian kompleks: header/sidebar, tabel, wizard, chart, kalender, board, dan editor. |
-| `src/components/templates/` | Kerangka halaman admin dan autentikasi. |
-| `src/pages/` | Komposisi fitur/halaman; modul proyek ada di `pages/projects/`. |
-| `src/composables/` | State dan perilaku yang digunakan ulang. |
-| `src/router/index.ts` | Definisi route, pemilihan metadata layout, auth guard, dan judul dokumen. |
-| `src/utils/` | Sanitasi HTML dan ekspor CSV. |
-| `src/style.css` | Token TailAdmin, gaya dasar, focus, scrollbar, dan reduced motion. |
-| `public/` | Aset statis, termasuk logo TailAdmin dan favicon. |
+| `src/components/atoms/` | Basic controls: buttons, inputs, badges, avatars, tooltips, and indicators. |
+| `src/components/molecules/` | UI compositions: cards, selects, dropdowns, pickers, tabs, modals, drawers, and dialogs. |
+| `src/components/organisms/` | Complex sections: header/sidebar, tables, wizards, charts, calendars, boards, and editors. |
+| `src/components/templates/` | Admin and authentication page shells. |
+| `src/pages/` | Feature/page composition; the project module lives in `pages/projects/`. |
+| `src/composables/` | Reusable state and behavior. |
+| `src/router/index.ts` | Routes, layout metadata, authentication guard, and document titles. |
+| `src/utils/` | HTML sanitization and CSV export. |
+| `src/style.css` | TailAdmin tokens, base styles, focus, scrollbars, and reduced motion. |
+| `public/` | Static assets, including TailAdmin logos and the favicon. |
 
-Folder komponen dan composable memiliki `index.ts` untuk barrel export. Gunakan barrel tersebut untuk API publik yang sudah diekspor. Import langsung diperbolehkan untuk implementasi internal, tipe yang belum diekspor, atau menghindari dependensi melingkar. Jangan membuat ulang tipe yang sudah tersedia.
+Component and composable directories have `index.ts` barrel exports. Use them for public APIs already exported there. Direct imports are acceptable for internal implementations, types not yet exported, or avoiding circular dependencies. Do not duplicate existing types.
 
-## Routing dan navigasi
+## Routing and navigation
 
-Route saat ini:
+Current routes:
 
-| Area | Route |
+| Area | Routes |
 | --- | --- |
 | Dashboard | `/` |
-| Proyek | `/projects`, `/projects/create`, `/projects/:id` |
+| Projects | `/projects`, `/projects/create`, `/projects/:id` |
 | Workspace | `/kanban`, `/gantt`, `/calendar`, `/tables` |
-| Form dan galeri | `/forms`, `/wizard`, `/components`, `/trial` |
-| Akun dan invoice | `/settings`, `/invoice` |
-| Autentikasi demo | `/login`, `/register`, `/forgot-password` |
-| Tidak ditemukan | `/:pathMatch(.*)*` |
+| Forms and gallery | `/forms`, `/wizard`, `/components`, `/trial` |
+| Account and invoice | `/settings`, `/invoice` |
+| Demo authentication | `/login`, `/register`, `/forgot-password` |
+| Not found | `/:pathMatch(.*)*` |
 
-Route admin menggunakan `meta.requiresAuth: true`. Guard mengarahkan sesi kosong ke `/login?redirect=...`. Judul tab dibentuk dari `meta.title` dan `VITE_APP_NAME`, dengan fallback nama aplikasi. Breadcrumb admin memakai metadata route; judul dan breadcrumb belum seluruhnya mengikuti locale.
+Admin routes use `meta.requiresAuth: true`. The guard redirects missing sessions to `/login?redirect=...`. Tab titles combine `meta.title` and `VITE_APP_NAME`, with an application-name fallback. Admin breadcrumbs use route metadata; titles and breadcrumbs are not yet fully localized.
 
-Saat menambah halaman:
+When adding a page:
 
-1. Tempatkan halaman di `src/pages/` atau folder fitur yang relevan.
-2. Daftarkan lazy import beserta `name`, `meta.title`, dan kebutuhan autentikasinya di router.
-3. Tambahkan menu di `AppSidebar.vue` jika halaman perlu muncul dalam navigasi utama; gunakan key terjemahan EN/ID.
-4. Periksa daftar tujuan pada `CommandPalette.vue` bila halaman perlu tersedia dalam pencarian navigasi.
-5. Gunakan layout yang dipilih `App.vue`; jangan memasang sidebar, toast, atau dialog global kedua pada halaman.
+1. Place it in `src/pages/` or the appropriate feature directory.
+2. Register a lazy import, `name`, `meta.title`, and authentication requirements in the router.
+3. Add a menu item in `AppSidebar.vue` if the page belongs in primary navigation; use EN/ID translation keys.
+4. Check the destination list in `CommandPalette.vue` if the page should appear in navigation search.
+5. Use the layout selected by `App.vue`; do not add a second sidebar, toast container, or global dialog to a page.
 
-## Composable dan batas state
+## Composables and state boundaries
 
-| Composable | Perilaku saat ini |
+| Composable | Current behavior |
 | --- | --- |
-| `useAuth` | Sesi demo bersama melalui module-level ref; profil disimpan ke `localStorage`. Tanpa data tersimpan, tersedia pengguna demo default. Nilai tersimpan `null` berarti sudah sign out. Ini bukan verifikasi identitas oleh server. |
-| `useProjects` | Data proyek bersama di memori, termasuk create/update/delete dan timeline. Tidak tersimpan setelah reload dan tidak memanggil API. |
-| `useTheme` | Mode terang/gelap dan lima preset aksen; diterapkan ke DOM dan dipersistensikan di `localStorage`. |
-| `useI18n` | Locale `en`/`id`, dictionary lokal, dan persistensi locale. `t(key, fallback?)` memakai locale aktif, lalu fallback yang diberikan, lalu key. Tidak otomatis mengambil terjemahan dari EN. |
-| `useForm` | Nilai dan error per pemanggilan; `validate`, `validateField`, `reset`, serta `isSubmitting` yang diatur pemanggil. Tidak mengirim request. |
-| `useToast` | Daftar toast bersama; `addToast(title, message?, variant?, duration?)`. |
-| `useConfirm` | Konfirmasi berbasis Promise, ditampilkan oleh `ConfirmDialog`. Permintaan baru menyelesaikan konfirmasi sebelumnya dengan `false`. |
-| `useFloatingPanel` | Posisi popup, Teleport ke overlay terdekat/body, click-outside, dan pengembalian fokus. Import langsung dari file composable. |
-| `useOverlay` | Urutan overlay, scroll lock, focus trap, Escape, dan pengembalian fokus. Import langsung dari file composable. |
+| `useAuth` | Shared demo session using a module-level ref; the profile is stored in `localStorage`. A default demo user is available when no saved data exists. A saved `null` means signed out. This is not server-verified identity. |
+| `useProjects` | Shared in-memory project data, including create/update/delete and timelines. Changes do not survive reloads and no API is called. |
+| `useTheme` | Light/dark mode and five accent presets, applied to the DOM and persisted in `localStorage`. |
+| `useI18n` | `en`/`id` locales, local dictionaries, and persisted locale selection. `t(key, fallback?)` checks the active locale, then the supplied fallback, then returns the key. It does not automatically fall back to the EN dictionary. |
+| `useForm` | Per-call values and errors; `validate`, `validateField`, `reset`, and caller-managed `isSubmitting`. It does not send requests. |
+| `useToast` | Shared toast list; `addToast(title, message?, variant?, duration?)`. |
+| `useConfirm` | Promise-based confirmation displayed by `ConfirmDialog`. A new request resolves the previous confirmation with `false`. |
+| `useFloatingPanel` | Popup positioning, Teleport to the nearest overlay/body, outside-click handling, and focus restoration. Import directly from its composable file. |
+| `useOverlay` | Overlay stacking, scroll lock, focus trapping, Escape, and focus restoration. Import directly from its composable file. |
 
-`AdminLayout` memasang satu `ToastContainer` dan satu `ConfirmDialog`. `AuthLayout` memasang toast, tetapi tidak memasang `ConfirmDialog`; jangan memakai konfirmasi global di layout auth tanpa menyediakan host-nya.
+`AdminLayout` mounts one `ToastContainer` and one `ConfirmDialog`. `AuthLayout` mounts toasts but no `ConfirmDialog`; do not use global confirmation in the auth layout without providing its host.
 
-Kanban, Gantt, dan kalender mendukung data melalui `v-model`; tanpa model, masing-masing memakai data demo internal. Chart keuangan memakai sampel internal, bukan respons API. Data profil/notifikasi contoh juga tidak membuktikan integrasi server.
+Kanban, Gantt, and calendar components accept data through `v-model`; each uses internal demo data when no model is provided. The financial chart uses internal sample data rather than API responses. Example profile/notification data also does not establish server integration.
 
-## Integrasi backend
+## Backend integration
 
-Belum ada HTTP client atau lapisan API bersama. Mulai dari kontrak backend yang nyata sebelum menambah integrasi; jangan mengarang endpoint, field, permission, atau mekanisme token.
+There is no shared HTTP client or API layer yet. Start with the actual backend contract before adding an integration; do not invent endpoints, fields, permissions, or token handling.
 
-- Tempatkan request dan pemetaan respons di lapisan fitur/composable yang sesuai. Komponen UI menerima props dan mengirim event.
-- Auth guard client bukan pengganti otorisasi server. Sesuaikan sesi, expiry, logout, dan redirect dengan kontrak backend.
-- Variabel `VITE_*` bersifat publik dalam bundle browser; jangan menyimpan rahasia server di sana.
-- Keberadaan pengaturan API pada contoh environment tidak otomatis mengaktifkan request jaringan.
-- `BaseFileUpload` mengeluarkan `File[]` melalui `change`; progress default adalah simulasi. Mengatur `:simulate-progress="false"` juga tidak melakukan upload server.
-- Tetapkan alur loading, kegagalan, validasi server, dan kondisi kosong pada pemilik fitur. Jangan memberi notifikasi sukses sebelum proses nyata berhasil.
+- Place requests and response mapping in the appropriate feature/composable layer. UI components receive props and emit events.
+- Client-side authentication guards do not replace server authorization. Match sessions, expiry, logout, and redirects to the backend contract.
+- `VITE_*` variables are public in the browser bundle; do not store server secrets there.
+- An API setting in the example environment file does not automatically enable network requests.
+- `BaseFileUpload` emits `File[]` through `change`; progress is simulated by default. Setting `:simulate-progress="false"` does not perform a server upload either.
+- Manage loading, failures, server validation, and empty states in the owning feature. Do not show success notifications before the real operation succeeds.
 
-## HTML, CSV, dan batas browser
+## HTML, CSV, and browser boundaries
 
-`sanitizeHtml` memakai DOMPurify dengan allowlist dan pembatasan link/style. Gunakan hasil sanitasi saat merender HTML melalui `v-html`; tetap lakukan validasi/sanitasi yang diperlukan pada backend.
+`sanitizeHtml` uses DOMPurify with an allowlist and link/style restrictions. Use sanitized output when rendering HTML through `v-html`; retain any required backend validation/sanitization.
 
-Gunakan `toCsvString`/`downloadCsv` dari `src/utils/exportCsv.ts`. Keduanya mempertahankan escaping sel dan penetralan awalan formula spreadsheet. Jangan menggantinya dengan `rows.join(',')`.
+Use `toCsvString`/`downloadCsv` from `src/utils/exportCsv.ts`. Both preserve cell escaping and spreadsheet formula-prefix neutralization. Do not replace them with `rows.join(',')`.
 
-Beberapa utilitas dan composable bergantung pada DOM, `File`, `Blob`, atau `localStorage`. Jangan menganggap proyek ini mendukung SSR tanpa penyesuaian yang disengaja. Deployment dengan history routing perlu fallback URL aplikasi ke `index.html`.
+Some utilities and composables depend on the DOM, `File`, `Blob`, or `localStorage`. Do not assume SSR support without deliberate adaptation. Deployments using history routing need application URLs to fall back to `index.html`.
