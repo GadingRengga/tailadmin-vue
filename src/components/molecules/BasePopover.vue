@@ -13,7 +13,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 const isOpen = ref(false)
 const containerRef = ref<HTMLElement | null>(null)
-const { panelId, panelRef, panelStyle, teleportTarget, close } = useFloatingPanel(
+const { panelId, setPanelRef, panelStyle, teleportTarget, close } = useFloatingPanel(
   isOpen,
   containerRef,
   { position: () => props.position }
@@ -38,7 +38,7 @@ const { panelId, panelRef, panelStyle, teleportTarget, close } = useFloatingPane
         <div
           v-if="isOpen"
           :id="panelId"
-          ref="panelRef"
+          :ref="setPanelRef"
           tabindex="-1"
           :style="panelStyle"
           role="dialog"

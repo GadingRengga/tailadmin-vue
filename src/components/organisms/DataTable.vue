@@ -63,14 +63,14 @@ const columnOpen = computed({
 const activeColumn = computed(() => props.columns.find((column) => column.key === openColKey.value))
 const {
   panelId: columnPanelId,
-  panelRef: columnPanelRef,
+  setPanelRef: setColumnPanelRef,
   panelStyle: columnPanelStyle,
   teleportTarget: columnTarget,
   close: closeColumn
 } = useFloatingPanel(columnOpen, columnAnchor)
 const {
   panelId: visibilityPanelId,
-  panelRef: visibilityPanelRef,
+  setPanelRef: setVisibilityPanelRef,
   panelStyle: visibilityPanelStyle,
   teleportTarget: visibilityTarget
 } = useFloatingPanel(showColMenu, visibilityAnchor, { align: 'right' })
@@ -263,7 +263,7 @@ const toggleRow = (id: string | number, val: boolean) => {
             <div
               v-if="showColMenu"
               :id="visibilityPanelId"
-              ref="visibilityPanelRef"
+              :ref="setVisibilityPanelRef"
               :style="visibilityPanelStyle"
               role="dialog"
               aria-label="Visible columns"
@@ -404,7 +404,7 @@ const toggleRow = (id: string | number, val: boolean) => {
         <div
           v-if="activeColumn"
           :id="columnPanelId"
-          ref="columnPanelRef"
+          :ref="setColumnPanelRef"
           :style="columnPanelStyle"
           role="dialog"
           :aria-label="`Sort and filter ${activeColumn.label}`"

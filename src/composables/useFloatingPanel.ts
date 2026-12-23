@@ -6,6 +6,7 @@ import {
   toValue,
   useId,
   watch,
+  type ComponentPublicInstance,
   type CSSProperties,
   type MaybeRefOrGetter,
   type Ref
@@ -27,6 +28,9 @@ export function useFloatingPanel(
   const owner = Symbol('floating-panel')
   const panelId = useId()
   const panelRef = ref<HTMLElement | null>(null)
+  const setPanelRef = (el: Element | ComponentPublicInstance | null) => {
+    panelRef.value = el instanceof HTMLElement ? el : null
+  }
   const teleportTarget = ref<HTMLElement | string>('body')
   const panelStyle = ref<CSSProperties>({ position: 'fixed', visibility: 'hidden' })
   let observer: ResizeObserver | null = null
@@ -169,5 +173,5 @@ export function useFloatingPanel(
     cleanup()
   })
 
-  return { panelId, panelRef, panelStyle, teleportTarget, close }
+  return { panelId, panelRef, setPanelRef, panelStyle, teleportTarget, close }
 }

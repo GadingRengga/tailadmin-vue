@@ -25,7 +25,7 @@ const emit = defineEmits<{
 const triggerId = useId()
 const isOpen = ref(false)
 const triggerRef = ref<HTMLElement | null>(null)
-const { panelId, panelRef, panelStyle, teleportTarget, close } = useFloatingPanel(
+const { panelId, setPanelRef, panelStyle, teleportTarget, close } = useFloatingPanel(
   isOpen,
   triggerRef
 )
@@ -173,7 +173,7 @@ const nextMonth = () => {
       <div
         v-if="isOpen"
         :id="panelId"
-        ref="panelRef"
+        :ref="setPanelRef"
         tabindex="-1"
         :style="panelStyle"
         role="dialog"

@@ -1,14 +1,16 @@
-<script setup lang="ts" generic="T extends string | number">
-import { ref, useId } from 'vue'
-
-const groupId = useId()
-const groupRef = ref<HTMLElement | null>(null)
-
+<script lang="ts">
 export interface RadioOption {
   label: string
   value: string | number
   description?: string
 }
+</script>
+
+<script setup lang="ts" generic="T extends string | number">
+import { ref, useId } from 'vue'
+
+const groupId = useId()
+const groupRef = ref<HTMLElement | null>(null)
 
 interface Props {
   modelValue: T
