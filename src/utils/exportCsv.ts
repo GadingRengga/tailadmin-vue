@@ -5,9 +5,19 @@ export interface CsvColumn {
 
 function escapeCsvCell(value: unknown): string {
   const raw = value === null || value === undefined ? '' : String(value)
-  const str = typeof value === 'string' && /^[\s\u0000-\u001f]*[=+@-]/.test(raw)
+  let contentStart = 0
+
+  while (
+    contentStart < raw.length &&
+    (raw.charCodeAt(contentStart) <= 31 || /\s/.test(raw.charAt(contentStart)))
+  ) {
+    contentStart += 1
+  }
+
+  const str = typeof value === 'string' && /^[=+@-]/.test(raw.slice(contentStart))
     ? `'${raw}`
     : raw
+
   if (/[",\n\r]/.test(str)) {
     return `"${str.replace(/"/g, '""')}"`
   }
