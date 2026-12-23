@@ -72,6 +72,11 @@ describe('Molecules & Organisms', () => {
 
   it('opens dropdown and selects option in BaseSelect', async () => {
     const wrapper = mount(BaseSelect, {
+      global: {
+        stubs: {
+          Teleport: true
+        }
+      },
       props: {
         modelValue: null,
         options: [
